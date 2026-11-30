@@ -48,6 +48,6 @@ jobs:
         run: |
           dotnet restore samples/ConsumerSmoke/ConsumerSmoke.csproj -p:SmokePackageVersion=1.0.0
           dotnet build samples/ConsumerSmoke/ConsumerSmoke.csproj -c Release --no-restore
-          foreach ($tfm in @('net8.0','net9.0','net10.0','net11.0')) {
-            dotnet run --project samples/ConsumerSmoke/ConsumerSmoke.csproj -c Release -f $tfm --no-build
-          }
+          for tfm in net8.0 net9.0 net10.0 net11.0; do
+            dotnet run --project samples/ConsumerSmoke/ConsumerSmoke.csproj -c Release -f "$tfm" --no-build
+          done
